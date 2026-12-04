@@ -11,8 +11,8 @@
             .lazy = true,
         },
         .llvm_z80 = .{
-            .url = "git+https://github.com/llvm-z80/llvm-z80.git#3363179afe9a06272d1da3036476767a0232f4ba",
-            .hash = "N-V-__8AADHeHYa_RADJGOlBhJ3wJAHx7A1lVIDZXG43Vpyn",
+            .url = "git+https://github.com/llvm-z80/llvm-z80.git#c1dd263a4bee45a943468d094e0639693b81109b",
+            .hash = "N-V-__8AAPA8KZQaujuDGw8YQ0dRBkcHX9ym1dLDpAhQ88V6",
             .lazy = true,
         },
     },
