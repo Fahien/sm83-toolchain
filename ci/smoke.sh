@@ -18,6 +18,7 @@ export fn add(a: u8, b: u8) u8 {
 }
 
 // The SM83 has no instruction for these, so llc calls runtime helpers.
+// libsdcc, the SDCC library that GBDK ships, holds the first two.
 export fn multiply(a: u16, b: u16) u16 {
     return a *% b;
 }
@@ -25,6 +26,10 @@ export fn multiply(a: u16, b: u16) u16 {
 export fn callTwice(function: *const fn () callconv(.c) void) void {
     function();
     function();
+}
+
+export fn divide(a: u8, b: u8) u8 {
+    return a / b;
 }
 ZIG
 
@@ -37,16 +42,20 @@ ZIG
 "$work/llvm-sm83/bin/llc" -O1 -verify-machineinstrs -mtriple=sm83-unknown-none-sdcc \
     -z80-asm-format=sdasz80 -filetype=asm "$work/smoke.opt.ll" -o "$work/smoke.asm"
 
+# A failed check prints the assembly, because the checks below print little.
+trap 'cat "$work/smoke.asm" >&2' ERR
+
 # The export names the stripped function, and its body is one SM83 add.
 grep '^_add = L_smoke.add$' "$work/smoke.asm"
 grep -q $'^\tadd\ta,e$' "$work/smoke.asm"
 
-# The package holds the source of every helper that the code calls.
+# The package holds the source of every helper that the code calls, except the libsdcc ones.
+libsdcc_helpers=$'___sdcc_call_hl\n__mulint'
 helpers=$(grep -oE $'\t(call|jp)\t__[a-z0-9_]+' "$work/smoke.asm" | cut -f3 | sort -u)
-for helper in __call_hl ___mulhi3; do
+for helper in $libsdcc_helpers ___udivqi3; do
     grep -qx -- "$helper" <<< "$helpers"
 done
-for helper in $helpers; do
+for helper in $(grep -vxF -- "$libsdcc_helpers" <<< "$helpers"); do
     grep -x -- "$helper:" "$work"/llvm-sm83/lib/sm83/*.asm
 done
 rm -rf "$work"
