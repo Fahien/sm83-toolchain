@@ -6,8 +6,8 @@
 
     .dependencies = .{
         .zig_sm83 = .{
-            .url = "git+https://github.com/llvm-z80/zig-z80.git#81763d83a63a7707ae5d9564efaf678647ecfefc",
-            .hash = "zig-0.0.0-Fp4XJDFcTw66TO201BewAgCPZR31Doo_wRLicgjqw2TZ",
+            .url = "git+https://github.com/llvm-z80/zig-z80.git#b27a040ee18532fef05eb442d55e02632e591da4",
+            .hash = "zig-0.0.0-Fp4XJKxZTw7QuHLpuNJUArq89LD80iPklFbkavNGKL_2",
             .lazy = true,
         },
         .llvm_z80 = .{
